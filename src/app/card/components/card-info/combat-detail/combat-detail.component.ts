@@ -72,11 +72,11 @@ export class CombatDetailComponent implements AfterViewInit {
       inactiveClasses: 'text-gray-500',
       onOpen(accordion, item) {
         item.triggerEl.children[0].classList.remove('rounded-b-2xl');
-        item.triggerEl.children[0].classList.remove('shadow-sm');
+        item.triggerEl.children[0].classList.remove('shadow-xs');
       },
       onClose(accordion, item) {
         item.triggerEl.children[0].classList.add('rounded-b-2xl');
-        item.triggerEl.children[0].classList.add('shadow-sm');
+        item.triggerEl.children[0].classList.add('shadow-xs');
       },
     };
 

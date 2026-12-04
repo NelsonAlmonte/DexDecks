@@ -1,4 +1,4 @@
-<div class="max-w-screen-xl container mx-auto p-4">
+<div class="max-w-(--breakpoint-xl) container mx-auto p-4">
   @if (cardService.card()) {
   <div class="flex justify-between lg:justify-start items-center mb-4">
     <button
@@ -6,7 +6,7 @@
       type="button"
       class="text-gray-900 bg-transparent hover:bg-{{
         getColor()
-      }}-800 hover:text-white focus:outline-none font-medium rounded-xl p-2.5 text-center inline-flex items-center"
+      }}-800 hover:text-white focus:outline-hidden font-medium rounded-xl p-2.5 text-center inline-flex items-center"
     >
       <ng-icon name="bootstrapChevronLeft" size="22"></ng-icon>
       <span class="sr-only">Icon description</span>

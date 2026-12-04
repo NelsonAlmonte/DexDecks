@@ -7,7 +7,7 @@
   <input
     type="text"
     id="{{ options().endpoint }}-{{ options().searchParam }}"
-    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
+    class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg appearance-none placeholder:text-gray-500 focus:outline-hidden focus:ring-1 focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
     placeholder="{{ options().labelName }}"
     autocomplete="off"
     [value]="value"
@@ -17,7 +17,7 @@
   />
   <div
     id="dropdown"
-    class="absolute z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow w-44 mt-2"
+    class="absolute z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44 mt-2"
     #dropdown
   >
     @if (!cardService.isLoading()) { @if (cardService.filter().length) {

@@ -4,13 +4,13 @@
   (click)="goToCard()"
 >
   <img
-    class="w-full rounded-lg shadow-sm"
+    class="w-full rounded-lg shadow-xs"
     [src]="card().images.small"
     [alt]="card().name"
   />
   <div class="opacity-100 lg:opacity-0 hover:opacity-100">
     <div
-      class="absolute w-full h-full top-0 z-10 rounded-lg bg-gradient-to-t from-gray-700 from-0% via-transparent via-30% to-transparent to-90% opacity-80"
+      class="absolute w-full h-full top-0 z-10 rounded-lg bg-linear-to-t/srgb from-gray-700 from-0% via-transparent via-30% to-transparent to-90% opacity-80"
     ></div>
     <div class="absolute w-full bottom-0 z-20">
       <div class="flex justify-between items-center m-4">
@@ -23,7 +23,7 @@
             type="button"
             class="text-white bg-{{ getColor() }}-700 hover:bg-{{
               getColor()
-            }}-800 focus:outline-none font-medium rounded-xl text-sm p-2.5 text-center inline-flex items-center"
+            }}-800 focus:outline-hidden font-medium rounded-xl text-sm p-2.5 text-center inline-flex items-center"
           >
             <ng-icon
               class="text-white"

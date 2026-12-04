@@ -6,6 +6,7 @@ import {
   input,
   OnInit,
   ViewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
   ControlValueAccessor,
@@ -26,6 +27,7 @@ import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
   imports: [ReactiveFormsModule, SearchFilterSkeletonComponent],
   templateUrl: './search-filter.component.html',
   styleUrl: './search-filter.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,

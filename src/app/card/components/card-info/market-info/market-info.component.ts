@@ -1,4 +1,4 @@
-import { Component, inject, input, OnInit } from '@angular/core';
+import { Component, inject, input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   Card,
   CardMarket,
@@ -25,6 +25,7 @@ import { ErrorMessageComponent } from '@shared/components/error-message/error-me
   imports: [NoResultsComponent, ErrorMessageComponent, NgIcon],
   templateUrl: './market-info.component.html',
   styleUrl: './market-info.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     provideIcons({
       bootstrapBoxArrowUpRight,

@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CardListComponent } from '@card/components/card-list/card-list.component';
 import { Card } from '@card/interfaces/card.interface';
 import { CardService } from '@card/services/card.service';
@@ -8,6 +8,7 @@ import { InfiniteScrollDirective } from 'ngx-infinite-scroll';
   selector: 'app-cards',
   imports: [CardListComponent, InfiniteScrollDirective],
   templateUrl: './cards.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './cards.component.css',
 })
 export class CardsComponent implements OnInit, OnDestroy {

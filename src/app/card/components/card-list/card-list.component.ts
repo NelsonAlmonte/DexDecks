@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { CardItemComponent } from '@card/components/card-item/card-item.component';
 import { Card } from '@card/interfaces/card.interface';
 import { CardService } from '@card/services/card.service';
@@ -9,6 +9,7 @@ import { ErrorMessageComponent } from '@shared/components/error-message/error-me
   selector: 'app-card-list',
   imports: [CardItemComponent, CardsSkeletonComponent, ErrorMessageComponent],
   templateUrl: './card-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './card-list.component.css',
 })
 export class CardListComponent {

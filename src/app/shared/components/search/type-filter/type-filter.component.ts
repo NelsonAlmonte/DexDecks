@@ -1,4 +1,4 @@
-import { Component, computed, inject, input, OnInit } from '@angular/core';
+import { Component, computed, inject, input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import {
   FormArray,
   FormBuilder,
@@ -18,6 +18,7 @@ import {
   selector: 'app-type-filter',
   imports: [ReactiveFormsModule, EnergyTypeComponent, NgIcon],
   templateUrl: './type-filter.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './type-filter.component.css',
 })
 export class TypeFilterComponent implements OnInit {

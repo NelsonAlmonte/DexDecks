@@ -1,4 +1,4 @@
-import { Component, ElementRef, input, ViewChild } from '@angular/core';
+import { Component, ElementRef, input, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { CombatDetail } from '@card/interfaces/combat-detail.interface';
 import {
   isAbility,
@@ -12,6 +12,7 @@ import { EnergyTypeComponent } from '@shared/components/energy-type/energy-type.
   selector: 'app-combat-detail-item',
   imports: [NgIcon, EnergyTypeComponent],
   templateUrl: './combat-detail-item.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './combat-detail-item.component.css',
 })
 export class CombatDetailItemComponent {

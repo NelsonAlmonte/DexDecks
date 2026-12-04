@@ -1,4 +1,4 @@
-import { Component, inject, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { CardListComponent } from '@card/components/card-list/card-list.component';
 import { Card } from '@card/interfaces/card.interface';
@@ -14,6 +14,7 @@ import { pairwise, startWith } from 'rxjs';
   selector: 'app-search',
   imports: [CardListComponent, NoResultsComponent, InfiniteScrollDirective],
   templateUrl: './search.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './search.component.css',
 })
 export class SearchComponent implements OnInit, OnDestroy {

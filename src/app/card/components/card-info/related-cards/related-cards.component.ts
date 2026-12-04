@@ -5,6 +5,7 @@ import {
   input,
   OnDestroy,
   OnInit,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { CardService } from '@card/services/card.service';
@@ -23,6 +24,7 @@ import { ErrorMessageComponent } from '@shared/components/error-message/error-me
     ErrorMessageComponent,
   ],
   templateUrl: './related-cards.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './related-cards.component.css',
 })
 export class RelatedCardsComponent implements OnInit, OnDestroy {

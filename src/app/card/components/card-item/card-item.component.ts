@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Card } from '@card/interfaces/card.interface';
 import { CardService } from '@card/services/card.service';
@@ -17,6 +17,7 @@ import {
   imports: [NgIcon, LightboxModule],
   templateUrl: './card-item.component.html',
   styleUrl: './card-item.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     provideIcons({
       bootstrapZoomIn,

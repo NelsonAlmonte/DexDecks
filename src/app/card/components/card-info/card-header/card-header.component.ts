@@ -1,4 +1,4 @@
-import { Component, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Card } from '@card/interfaces/card.interface';
 
@@ -6,6 +6,7 @@ import { Card } from '@card/interfaces/card.interface';
   selector: 'app-card-header',
   imports: [],
   templateUrl: './card-header.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './card-header.component.css',
 })
 export class CardHeaderComponent {

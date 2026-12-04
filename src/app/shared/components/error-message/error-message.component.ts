@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import {
   bootstrapArrowClockwise,
   bootstrapXOctagon,
@@ -10,6 +10,7 @@ import { NgIcon, provideIcons } from '@ng-icons/core';
   imports: [NgIcon],
   templateUrl: './error-message.component.html',
   styleUrl: './error-message.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     provideIcons({
       bootstrapArrowClockwise,

@@ -7,6 +7,7 @@ import {
   QueryList,
   ViewChild,
   ViewChildren,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { Card } from '@card/interfaces/card.interface';
 import { Accordion } from 'flowbite';
@@ -26,6 +27,7 @@ import {
   imports: [CombatDetailItemComponent],
   templateUrl: './combat-detail.component.html',
   styleUrl: './combat-detail.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     provideIcons({
       bootstrapLightning,

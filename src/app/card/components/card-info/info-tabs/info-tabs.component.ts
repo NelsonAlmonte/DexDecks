@@ -7,6 +7,7 @@ import {
   QueryList,
   ViewChild,
   ViewChildren,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
   InstanceOptions,
@@ -27,6 +28,7 @@ import { getColor } from '@card/utils/card.utils';
   imports: [RelatedCardsComponent, MarketInfoComponent, NgIcon],
   templateUrl: './info-tabs.component.html',
   styleUrl: './info-tabs.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     provideIcons({
       bootstrapFileImage,

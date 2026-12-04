@@ -4,6 +4,7 @@ import {
   QueryList,
   ViewChild,
   ViewChildren,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import {
   FormBuilder,
@@ -43,6 +44,7 @@ import { CardService } from '@card/services/card.service';
   ],
   templateUrl: './search-form.component.html',
   styleUrl: './search-form.component.css',
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [
     provideIcons({
       bootstrapCircle,

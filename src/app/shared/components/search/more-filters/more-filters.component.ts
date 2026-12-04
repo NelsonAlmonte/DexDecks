@@ -6,6 +6,7 @@ import {
   QueryList,
   ViewChild,
   ViewChildren,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Accordion, AccordionItem, AccordionOptions } from 'flowbite';
@@ -17,6 +18,7 @@ import { NgIcon } from '@ng-icons/core';
   selector: 'app-more-filters',
   imports: [ReactiveFormsModule, SearchFilterComponent, NgIcon],
   templateUrl: './more-filters.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './more-filters.component.css',
 })
 export class MoreFiltersComponent implements AfterViewInit {

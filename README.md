@@ -120,19 +120,19 @@ DexDecks is a webapp that allows users to explore Pokémon Trading Card data thr
 
 To run this project, you need to have the following installed:
 
-- [Node.js](https://nodejs.org/) (version 18 or newer)
+- [Node.js](https://nodejs.org/) 22.22.3 (the version in `.nvmrc`)
 - [npm](https://www.npmjs.com/) (comes with Node.js)
-- [Angular CLI](https://angular.io/cli) (latest version)
 
 ### Installation
 
 1. Clone the repo.
    ```sh
    git clone https://github.com/NelsonAlmonte/DexDecks.git
+   cd DexDecks
    ```
 2. Install dependencies:
    ```sh
-   npm install
+   npm ci
    ```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -142,7 +142,7 @@ To run this project, you need to have the following installed:
 To start the project run the following command:
 
 ```sh
-  ng serve
+  npm start
 ```
 
 This will run the project on your [localhost](http://localhost:4200).

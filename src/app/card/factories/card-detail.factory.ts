@@ -15,7 +15,7 @@ export function generateCardDetails(card: Card | null): CardDetailItem[] {
     {
       type: 'Weakness',
       value: card.weaknesses?.[0]
-        ? `${card.weaknesses[0].type} ${card.weaknesses[0].value}`
+        ? [card.weaknesses[0].type, card.weaknesses[0].value].filter(Boolean).join(' ')
         : undefined,
       color: getColor(card),
       element: card.weaknesses?.[0]?.type?.toLowerCase() ?? undefined,
@@ -24,7 +24,7 @@ export function generateCardDetails(card: Card | null): CardDetailItem[] {
     {
       type: 'Resistances',
       value: card.resistances?.[0]
-        ? `${card.resistances[0].type} ${card.resistances[0].value}`
+        ? [card.resistances[0].type, card.resistances[0].value].filter(Boolean).join(' ')
         : undefined,
       color: getColor(card),
       element: card.resistances?.[0]?.type?.toLowerCase() ?? undefined,
@@ -69,9 +69,7 @@ export function generateCardDetails(card: Card | null): CardDetailItem[] {
     },
     {
       type: 'Card number',
-      value: card.number
-        ? `${card.number} / ${card.set.printedTotal}`
-        : undefined,
+      value: card.set.printedTotal ? `${card.number} / ${card.set.printedTotal}` : card.number,
       color: getColor(card),
       icon: 'bootstrapListOl',
     },

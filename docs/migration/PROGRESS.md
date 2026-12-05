@@ -1,5 +1,36 @@
 # Registro de migración
 
+## 4 de diciembre de 2026 · Fase 3, catálogo y ficha
+
+El catálogo en inglés solicita resúmenes por páginas de 12. La ficha usa el ID, carga el set para obtener serie y fecha, y consulta hasta seis relacionados por set y seis por nombre. El SDK comparte su caché entre esas lecturas. El catálogo conserva las páginas al volver y solo avanza de página tras una respuesta correcta.
+
+| Funcionalidad | Resultado de este paso |
+| --- | --- |
+| Cuadrícula y zoom | El listado proporciona nombre, ID e imagen base opcional. Las vistas usan WebP en calidad baja y alta. Un botón gris claro con icono oscuro funciona para todos los tipos. Una carta sin miniatura conserva el nombre y la navegación a la ficha. |
+| Detalle | Un adaptador traduce categoría, etapa, tipos, PS, ataques, habilidades, efectos, debilidades, resistencias, retirada y legalidad disponible. TCGdex informa de la evolución previa y de los formatos estándar y expandido. Queda por evaluar la equivalencia de evoluciones posteriores, reglas especiales y formato Unlimited. |
+| Precios | Se leen las variantes disponibles de TCGPlayer en USD y los precios normales y foil de Cardmarket en EUR. Los valores ausentes se muestran con una raya y el enlace de producto aparece cuando hay un ID. La respuesta de la API contiene `pricing` aunque el SDK 2.9.0 aún omite su declaración. |
+| Búsqueda y enlaces previos | La búsqueda avanzada, los enlaces con consultas `q` y sus sugerencias siguen usando Pokémon TCG API. Si TCGdex no devuelve una ficha para un ID, se intenta la consulta anterior para conservar enlaces existentes. La disponibilidad depende de ese proveedor. |
+| Validación | Chrome recorrió el build de producción con respuestas reales. Dos solicitudes de listado devolvieron 24 cartas. Se verificaron el zoom sin petición de detalle, Aerodactyl con relacionados y ambos mercados, la restauración del catálogo y la navegación a Unown con ID `exu-%3F`. Un test de Karma comprueba solicitudes concurrentes, reintento de la misma página y final del listado. |
+
+## 4 de diciembre de 2026 · Fase 3, instalación y primera consulta
+
+Se instaló `@tcgdex/sdk@2.9.0` como dependencia de la aplicación. Una consulta real desde Node con `new TCGdex('en').card.list()`, sin filtros ni paginación explícita, devolvió **23.919 cartas** en 1,26 s. Todos los registros tenían nombre e ID y los 23.919 ID eran únicos. En 1.788 resúmenes faltaba la imagen. Entre los resultados estaba Aerodactyl (`base3-1`). El servicio Angular continúa usando el proveedor anterior. [Listado de cartas](https://tcgdex.dev/rest/cards) · [Campos de CardBrief](https://tcgdex.dev/reference/card-brief)
+
+## 4 de diciembre de 2026 · Verificación de la fase 2
+
+La rama `chore/update-tailwind` ya contiene la migración en `0489358`. Se comparó con `9604f24`, el commit anterior con Angular 22 y Tailwind 3. El directorio `node_modules` de esta PC conservaba Tailwind 3.4.17. Se verificaron ambos commits en copias temporales independientes con sus respectivos lockfiles y Node 24.17.0, compatible con el CLI instalado.
+
+| Verificación | Resultado |
+| --- | --- |
+| Versiones e integración | Tailwind 3.4.17 → 4.3.5, Flowbite 2.5.2 → 3.1.2. El lockfile instala `@tailwindcss/postcss@4.3.5` y `postcss@8.5.34`. La etiqueta `latest` de npm confirmó Tailwind 4.3.5. La configuración está en `.postcssrc.json` y `src/styles.css`. |
+| Tema y fuentes | Los 99 valores hexadecimales de las once paletas coinciden con la configuración anterior. El CSS de producción contiene los 264 selectores esperados de fondo y texto en cuatro tonos, con variantes normal, hover y peer-checked. Se revisaron las interpolaciones de las plantillas y las clases construidas desde TypeScript para los enlaces y las pestañas. |
+| Instalación y compilación | Pasaron `npm ci`, `npm ls --all`, `tsc -p tsconfig.app.json --noEmit`, `ngc -p tsconfig.app.json --noEmit` y la compilación de producción. El CSS pasó de 396,83 a 77,90 kB y el paquete inicial de 985,02 a 666,23 kB. Ambas versiones avisan del umbral de 500 kB y de `file-saver` en CommonJS. |
+| Navegación e interacciones | Chrome headless ejecutó ambos builds con las mismas respuestas controladas y once tipos de carta. Se comprobó la aparición del skeleton, el catálogo a 390, 800 y 1366 px (2, 3 y 4 columnas), la apertura y cierre del zoom y del modal, el color del filtro Fire seleccionado, las sugerencias del dropdown, el acordeón de ataques y la pestaña de mercado. Los recorridos terminaron sin excepciones JavaScript no capturadas. |
+| Comparación visual | Cinco de seis capturas coincidieron píxel a píxel entre versiones: los tres anchos del catálogo, la ficha y el mercado. En el modal se observó una variación leve de color, principalmente en el fondo superpuesto. En la primera comparación, 390.462 de los 390.759 píxeles distintos variaron como máximo una unidad por canal. La interacción funcionó en ambas versiones. |
+| Suite del repositorio | `npm test -- --watch=false --browsers=ChromeHeadless` y `tsc -p tsconfig.spec.json --noEmit` fallan con TS18003. El archivo `cards.component.spec.ts` mencionado en el registro de fase 1 está ausente tanto en `9604f24` como en `0489358`. No hay target de lint. |
+
+**Pendiente para el cierre.** Recuperar de la PC de trabajo la prueba del visor o reconstruirla y ejecutar Karma. Revisar la pequeña diferencia del modal si se requiere igualdad de capturas. La prueba visual utilizó datos controlados en Chrome. Los mínimos publicados por Tailwind 4 son Safari 16.4, Chrome 111 y Firefox 128. [Guía de actualización](https://tailwindcss.com/docs/upgrade-guide) · [Registro npm](https://registry.npmjs.org/tailwindcss/latest)
+
 ## 4 de diciembre de 2026 · Fase 1 completada
 
 Node 22.22.3 y npm 10.9.8. Se reconfirmaron las etiquetas estables, se reprodujo el lockfile de partida con `npm ci` y se ejecutaron los esquemas de Angular con `ng update`. El árbol ya contenía los documentos del diagnóstico. Se usó `--allow-dirty` para conservar el trabajo entre saltos y se revisaron sus cambios con Git.

@@ -6,20 +6,15 @@ export function generateRelatedCards(card: Card): RelatedCard[] {
   return [
     {
       type: 'set',
-      searchParam: 'set.name:',
-      searchValue: card.set.name,
-      page: 1,
+      field: 'set.id',
+      searchValue: card.set.id,
       text: `More cards from ${card.set.name}`,
-      textColor:
-        card.supertype === 'Pokémon'
-          ? card.types[0].toLowerCase()
-          : 'colorless',
+      textColor: getColor(card),
     },
     {
       type: 'similar',
-      searchParam: 'name:',
+      field: 'name',
       searchValue: card.name,
-      page: 1,
       text: `Similar cards to ${card.name}`,
       textColor: getColor(card),
     },

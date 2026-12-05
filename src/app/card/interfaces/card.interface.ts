@@ -2,12 +2,16 @@ export interface Response<T> {
   data: T;
 }
 
-export interface Card {
+export interface CardSummary {
   id: string;
   name: string;
+  images?: CardImages;
+}
+
+export interface Card extends CardSummary {
   supertype: string;
   subtypes: string[];
-  hp: string;
+  hp?: string;
   types: string[];
   evolvesFrom?: string;
   evolvesTo?: string;
@@ -20,12 +24,11 @@ export interface Card {
   convertedRetreatCost?: number;
   set: Set;
   number: string;
-  artist: string;
-  rarity: string;
+  artist?: string;
+  rarity?: string;
   flavorText?: string;
   nationalPokedexNumbers?: number[];
   legalities: Legalities;
-  images: CardImages;
   tcgplayer?: TcgPlayer;
   cardmarket?: CardMarket;
 }
@@ -46,36 +49,27 @@ export interface Attack {
 
 export interface Weakness {
   type: string;
-  value: string;
+  value?: string;
 }
 
 export interface Resistances {
   type: string;
-  value: string;
+  value?: string;
 }
 
 export interface Set {
   id: string;
   name: string;
-  series: string;
-  printedTotal: number;
-  total: number;
-  legalities: Legalities;
-  ptcgoCode: string;
-  releaseDate: string;
-  updatedAt: string;
-  images: SetImages;
+  series?: string;
+  printedTotal?: number;
+  total?: number;
+  releaseDate?: string;
 }
 
 export interface Legalities {
-  unlimited: string;
-  standard: string;
-  expanded: string;
-}
-
-export interface SetImages {
-  symbol: string;
-  logo: string;
+  unlimited?: string;
+  standard?: string;
+  expanded?: string;
 }
 
 export interface CardImages {
@@ -84,31 +78,24 @@ export interface CardImages {
 }
 
 export interface TcgPlayer {
-  url: string;
-  updatedAt: string;
+  url?: string;
   prices: TcgPrices;
 }
 
-export interface TcgPrices {
-  normal?: TcgPriceDetails;
-  holofoil?: TcgPriceDetails;
-  reverseHolofoil?: TcgPriceDetails;
-  unlimitedHolofoil?: TcgPriceDetails;
-  '1stEditionHolofoil'?: TcgPriceDetails;
-  '1stEditionNormal'?: TcgPriceDetails;
-}
+export type TcgPrices = Record<string, TcgPriceDetails>;
 
 export interface TcgPriceDetails {
-  low: number;
-  mid: number;
-  high: number;
-  market: number;
+  low?: number;
+  mid?: number;
+  high?: number;
+  market?: number;
+  url?: string;
   directLow?: number;
 }
 
 export interface CardMarket {
-  url: string;
-  updatedAt: string;
+  url?: string;
+  foilLabel?: string;
   prices: CardMarketPrices;
 }
 

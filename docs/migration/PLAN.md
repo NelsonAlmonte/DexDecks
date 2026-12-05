@@ -5,8 +5,8 @@ Plan elaborado el 4 de diciembre de 2026 sobre `e58fbb4`. El inventario y las pr
 | Fase | Alcance | Estado |
 | --- | --- | --- |
 | 1. Angular | Actualizar framework, CLI, compilador y dependencias que impidan el salto. Conservar apariencia, consultas y rutas. | Completada y validada el 4 de diciembre de 2026. |
-| 2. Tailwind | Migrar a CSS-first, asegurar detección de clases y compatibilidad de Flowbite. | Pendiente de autorización y de un plan propio. |
-| 3. TCGdex | Reemplazar el acceso a datos, conservar el inglés y verificar equivalencias antes de implementar. | Pendiente de la aceptación de la fase 2 y de un plan propio. |
+| 2. Tailwind | Migrar a CSS-first, asegurar detección de clases y compatibilidad de Flowbite. | Implementada en `0489358`. Producción y recorridos en Chrome verificados. El cierre queda pendiente de recuperar la prueba del visor y revisar la diferencia de color del modal. |
+| 3. TCGdex | Reemplazar el acceso a datos, conservar el inglés y verificar equivalencias antes de implementar. | En curso. Catálogo, ficha por ID, relacionados y precios conectados a TCGdex. Quedan la búsqueda avanzada, sus sugerencias y la revisión de enlaces antiguos antes de retirar el proveedor anterior. |
 | 4. Refactorizaciones | El usuario definirá los cambios. | Sin alcance aprobado. |
 
 ## Secuencia propuesta para la fase 1

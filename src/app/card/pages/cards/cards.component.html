@@ -3,8 +3,15 @@
     class="search-results"
     infiniteScroll
     [infiniteScrollDistance]="2"
-    (scrolled)="getMoreCards()"
+    (scrolled)="cardService.loadNextPage()"
   >
-    <app-card-list [cards]="cardService.cards()"></app-card-list>
+    <app-card-list
+      [cards]="cardService.cards()"
+      [isLoading]="cardService.catalogLoading()"
+      [hasError]="cardService.catalogError()"
+    ></app-card-list>
+    @if (!cardService.cards().length && !cardService.catalogLoading() && !cardService.catalogError()) {
+    <app-no-results></app-no-results>
+    }
   </div>
 </div>

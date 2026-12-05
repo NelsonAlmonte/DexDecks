@@ -6,11 +6,13 @@
     (scrolled)="getMoreCards()"
   >
     <app-card-list
-      [cards]="cardService.searchResults()['general']"
+      [cards]="cardService.searchResults()['general'] ?? []"
+      [isLoading]="cardService.isLoading()"
+      [hasError]="cardService.hasError()"
     ></app-card-list>
   </div>
 </div>
-@if (!cardService.searchResults()['general'].length && !cardService.isLoading())
+@if (!cardService.searchResults()['general']?.length && !cardService.isLoading() && !cardService.hasError())
 {
 <app-no-results></app-no-results>
 }

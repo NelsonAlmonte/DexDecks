@@ -1,8 +1,7 @@
 export interface RelatedCard {
   type: string;
-  searchParam: string;
+  field: 'set.id' | 'name';
   searchValue: string;
-  page: number;
   text: string;
   textColor: string;
 }

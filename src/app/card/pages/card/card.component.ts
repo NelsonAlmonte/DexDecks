@@ -1,4 +1,7 @@
-import { Component, inject, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Component, inject, signal, DestroyRef, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { catchError, of, switchMap } from 'rxjs';
+import { Card } from '@card/interfaces/card.interface';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { CardService } from '@card/services/card.service';
@@ -34,26 +37,30 @@ import { getColor } from '@card/utils/card.utils';
     }),
   ],
 })
-export class CardComponent implements OnInit, OnDestroy {
+export class CardComponent implements OnInit {
   route = inject(ActivatedRoute);
   location = inject(Location);
   cardService = inject(CardService);
 
-  ngOnInit(): void {
-    this.handleParam();
-  }
+  private readonly destroyRef = inject(DestroyRef);
+  card = signal<Card | null>(null);
+  hasError = signal(false);
 
-  handleParam(): void {
-    this.route.paramMap.subscribe((param) => {
-      this.cardService.fetchCard(param.get('id')!);
+  ngOnInit(): void {
+    this.route.paramMap.pipe(
+      switchMap(params => {
+        this.card.set(null);
+        this.hasError.set(false);
+        return this.cardService.fetchCard(params.get('id')!).pipe(catchError(() => of(null)));
+      }),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(card => {
+      this.card.set(card);
+      this.hasError.set(!card);
     });
   }
 
   getColor(): string {
-    return getColor(this.cardService.card()!);
-  }
-
-  ngOnDestroy(): void {
-    this.cardService.card.set(null);
+    return getColor(this.card()!);
   }
 }

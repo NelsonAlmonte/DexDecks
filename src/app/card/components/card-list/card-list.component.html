@@ -3,8 +3,8 @@
   <app-card-item [card]="card"></app-card-item>
   }
 </div>
-@if (cardService.isLoading()) {
+@if (isLoading()) {
 <app-cards-skeleton></app-cards-skeleton>
-} @if (cardService.hasError()) {
+} @if (hasError()) {
 <app-error-message></app-error-message>
 }

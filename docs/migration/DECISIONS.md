@@ -18,6 +18,12 @@ Las skills `angular-developer` (metadatos Google LLC, versión 1.0) y `personal-
 
 Las versiones y pares se consultaron en los metadatos de npm y, para el visor, en los paquetes distribuidos. [Core](https://registry.npmjs.org/@angular/core/latest) · [CLI](https://registry.npmjs.org/@angular/cli/latest) · [Builder](https://registry.npmjs.org/@angular-devkit/build-angular/22.3.0) · [Scroll](https://registry.npmjs.org/ngx-infinite-scroll/22.0.0) · [Visor](https://registry.npmjs.org/@pierresh/ngx-lightbox/22.1.0) · [Compatibilidad oficial](https://angular.dev/reference/versions) · [Fetch](https://angular.dev/api/common/http/withFetch)
 
+## Decisiones de la fase 3
+
+- El catálogo consume un resumen interno con ID, nombre e imágenes opcionales. El botón de zoom usa el mismo gris claro en todas las cartas. El tipo de energía conserva su función en la ficha.
+- Para el listado paginado se usa `fetchWithQuery` del SDK. En la versión 2.9.0, `card.list()` convierte una respuesta HTTP 4xx en una lista vacía. El método de nivel inferior permite distinguir ese fallo de una página vacía válida y reintentar.
+- Se codifica el ID como un segmento de URL al consultar la ficha. Se comprobó en el proveedor que el ID literal `exu-%3F` necesita transmitirse como `exu-%253F`.
+
 ## Decisiones durante la ejecución
 
 - **Builders.** El aviso reproducido por el usuario provenía del nombre del target de desarrollo en `angular.json`. El esquema oficial migró desarrollo, producción, extracción i18n y Karma al paquete `@angular/build`. La configuración previa del builder `application` permitió conservar opciones, assets, estilos, presupuestos y directorio de salida. [Migración oficial del sistema de compilación](https://angular.dev/tools/cli/build-system-migration)

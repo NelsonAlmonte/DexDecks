@@ -6,14 +6,14 @@
     {{ item.text }}
   </h1>
 </div>
-@if (cardService.searchResults()[item.type]) {
+@if (results()[item.type]) {
 <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-6">
-  @for (card of cardService.searchResults()[item.type]; track $index) {
+  @for (card of results()[item.type]; track $index) {
   <app-card-item [card]="card"></app-card-item>
   }
 </div>
-} @if(cardService.isLoading() && !cardService.searchResults()[item.type]) {
+} @if(results()[item.type] === undefined) {
 <app-related-cards-skeleton></app-related-cards-skeleton>
-} @if (cardService.hasError()) {
+} @if (results()[item.type] === null) {
 <app-error-message></app-error-message>
 } }

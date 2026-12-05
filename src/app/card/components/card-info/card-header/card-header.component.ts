@@ -1,5 +1,6 @@
 import { Component, computed, inject, input, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
+import { getColor } from '@card/utils/card.utils';
 import { Card } from '@card/interfaces/card.interface';
 
 @Component({
@@ -13,9 +14,7 @@ export class CardHeaderComponent {
   router = inject(Router);
   card = input.required<Card>();
   class = computed(() => {
-    const color = this.card().types
-      ? this.card().types[0].toLowerCase()
-      : 'colorless';
+    const color = getColor(this.card());
     return `hover:text-${color}-700 hover:underline cursor-pointer`;
   });
 

@@ -3,12 +3,14 @@
   [class.cursor-pointer]="allowNavigation()"
   (click)="goToCard()"
 >
+  @if (images(); as images) {
   <img
     class="w-full rounded-lg shadow-xs"
-    [src]="card().images.small"
+    [src]="images.small"
     [alt]="card().name"
+    (error)="failedThumbnail.set(images.small)"
   />
-  <div class="opacity-100 lg:opacity-0 hover:opacity-100">
+  <div class="opacity-100 lg:opacity-0 hover:opacity-100 focus-within:opacity-100">
     <div
       class="absolute w-full h-full top-0 z-10 rounded-lg bg-linear-to-t/srgb from-gray-700 from-0% via-transparent via-30% to-transparent to-90% opacity-80"
     ></div>
@@ -21,19 +23,22 @@
           <button
             (click)="viewImage($event)"
             type="button"
-            class="text-white bg-{{ getColor() }}-700 hover:bg-{{
-              getColor()
-            }}-800 focus:outline-hidden font-medium rounded-xl text-sm p-2.5 text-center inline-flex items-center"
+            class="bg-gray-50 text-gray-900 hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-gray-900 rounded-xl p-2.5 inline-flex items-center"
           >
             <ng-icon
-              class="text-white"
               name="bootstrapZoomIn"
               size="16"
             ></ng-icon>
-            <span class="sr-only">Icon description</span>
+            <span class="sr-only">Zoom in on {{ card().name }}</span>
           </button>
         </div>
       </div>
     </div>
   </div>
+  } @else {
+  <div class="grid aspect-[5/7] place-content-center rounded-lg bg-gray-100 p-4 text-center text-gray-700">
+    <span class="font-semibold">{{ card().name }}</span>
+    <span class="text-sm">Image unavailable</span>
+  </div>
+  }
 </div>

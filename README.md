@@ -77,7 +77,7 @@
 
 ## About The Project
 
-DexDecks is a webapp that allows users to explore Pokémon Trading Card data through a public API. Users can view a variety of cards, including detailed information about each card, such as its attributes, types, and artwork. The app also provides advanced search functionality, enabling users to filter cards by various criteria such as type, rarity, and more.
+DexDecks is a webapp that allows users to explore Pokémon Trading Card data through TCGdex. Users can view a variety of cards, including detailed information about each card, such as its attributes, types, and artwork. The app also provides advanced search functionality, enabling users to filter cards by various criteria such as type, rarity, and more.
 
 ## Features
 

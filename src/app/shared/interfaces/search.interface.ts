@@ -3,16 +3,15 @@ import { FormControl } from '@angular/forms';
 export interface SearchFilter {
   filter: Filter;
   formControl: FormControl;
-  formControlName: string;
 }
+
+export type SuggestionSource = 'cards' | 'sets' | 'subtypes' | 'rarities';
 
 export interface Filter {
   labelName: string;
   control?: string;
-  endpointParam?: string;
-  endpoint?: string;
+  endpoint?: SuggestionSource;
   searchParam?: string;
-  isSearchable?: boolean;
 }
 
 export interface EnergyType {
@@ -24,11 +23,4 @@ export interface CardType {
   name: string;
   color: string;
   icon: string;
-}
-
-export interface SearchConfig {
-  type: string;
-  params: string;
-  page: number;
-  pageSize: number;
 }

@@ -3,16 +3,18 @@
     class="search-results"
     infiniteScroll
     [infiniteScrollDistance]="2"
-    (scrolled)="getMoreCards()"
+    (scrolled)="search.loadNextPage()"
   >
     <app-card-list
-      [cards]="cardService.searchResults()['general'] ?? []"
-      [isLoading]="cardService.isLoading()"
-      [hasError]="cardService.hasError()"
+      [cards]="search.results()"
+      [isLoading]="search.loading()"
+      [hasError]="search.error()"
     ></app-card-list>
   </div>
 </div>
-@if (!cardService.searchResults()['general']?.length && !cardService.isLoading() && !cardService.hasError())
+@if (search.unsupported()) {
+<p class="p-4 text-center" role="status">This search uses an unsupported filter. Open Search to choose new filters.</p>
+} @else if (!search.results().length && !search.loading() && !search.error())
 {
 <app-no-results></app-no-results>
 }

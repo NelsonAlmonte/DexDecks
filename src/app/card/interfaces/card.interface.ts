@@ -1,7 +1,3 @@
-export interface Response<T> {
-  data: T;
-}
-
 export interface CardSummary {
   id: string;
   name: string;
@@ -67,7 +63,6 @@ export interface Set {
 }
 
 export interface Legalities {
-  unlimited?: string;
   standard?: string;
   expanded?: string;
 }

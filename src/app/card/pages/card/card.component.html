@@ -32,6 +32,8 @@
   <div class="mt-4">
     <app-info-tabs [card]="currentCard"></app-info-tabs>
   </div>
+  } @else if (notFound()) {
+  <p class="p-4 text-center" role="status">Card unavailable. Open Search to find a card by name.</p>
   } @else if (hasError()) {
   <app-error-message></app-error-message>
   } @else {

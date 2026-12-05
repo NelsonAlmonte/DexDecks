@@ -1,143 +1,78 @@
 import {
-  Component,
-  ElementRef,
-  forwardRef,
-  inject,
-  input,
-  OnInit,
-  ViewChild,
-  ChangeDetectionStrategy
+  AfterViewInit, ChangeDetectionStrategy, Component, DestroyRef, ElementRef,
+  inject, input, OnDestroy, signal, ViewChild,
 } from '@angular/core';
-import {
-  ControlValueAccessor,
-  FormBuilder,
-  FormControl,
-  NG_VALUE_ACCESSOR,
-  ReactiveFormsModule,
-} from '@angular/forms';
-import { Card, Set } from '@card/interfaces/card.interface';
-import { CardService } from '@card/services/card.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { catchError, EMPTY, map, of, switchMap, timer } from 'rxjs';
+import { Dropdown } from 'flowbite';
+import { TcgDexService } from '@card/services/tcgdex.service';
 import { Filter } from '@shared/interfaces/search.interface';
 import { SearchFilterSkeletonComponent } from '@shared/skeleton-loaders/search-filter-skeleton/search-filter-skeleton.component';
-import { Dropdown, DropdownInterface, DropdownOptions } from 'flowbite';
-import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 @Component({
   selector: 'app-search-filter',
   imports: [ReactiveFormsModule, SearchFilterSkeletonComponent],
   templateUrl: './search-filter.component.html',
-  styleUrl: './search-filter.component.css',
   changeDetection: ChangeDetectionStrategy.Eager,
-  providers: [
-    {
-      provide: NG_VALUE_ACCESSOR,
-      useExisting: forwardRef(() => SearchFilterComponent),
-      multi: true,
-    },
-  ],
+  styleUrl: './search-filter.component.css',
 })
-export class SearchFilterComponent implements OnInit, ControlValueAccessor {
-  fb = inject(FormBuilder);
-  cardService = inject(CardService);
-  formControl = input.required<FormControl>();
+export class SearchFilterComponent implements AfterViewInit, OnDestroy {
+  private readonly dex = inject(TcgDexService);
+  private readonly destroyRef = inject(DestroyRef);
+  private dropdown?: Dropdown;
+  control = input.required<FormControl>();
   options = input.required<Filter>();
-  value: string = '';
-  @ViewChild('input') input!: ElementRef<HTMLInputElement>;
-  @ViewChild('dropdown') dropdown!: ElementRef<HTMLDivElement>;
+  names = signal<string[]>([]);
+  loading = signal(false);
+  error = signal(false);
+  @ViewChild('input') inputEl!: ElementRef<HTMLInputElement>;
+  @ViewChild('dropdown') dropdownEl!: ElementRef<HTMLDivElement>;
 
-  ngOnInit(): void {
-    this.handleValueChanges();
-  }
-
-  onChange: (value: string) => void = () => {};
-  onTouched: () => void = () => {};
-
-  writeValue(value: string): void {
-    this.value = value;
-  }
-
-  registerOnChange(fn: (value: string) => void): void {
-    this.onChange = fn;
-  }
-
-  registerOnTouched(fn: () => void): void {
-    this.onTouched = fn;
-  }
-
-  onInput(event: Event): void {
-    const input = event.target as HTMLInputElement;
-    this.value = input.value;
-    this.onChange(this.value);
-  }
-
-  handleValueChanges(): void {
-    const isSearchable = this.options().isSearchable;
-
-    if (!this.options().endpoint) return;
-    this.formControl()
-      .valueChanges.pipe(debounceTime(300), distinctUntilChanged())
-      .subscribe((value) => {
-        if (value) {
-          isSearchable ? this.doSearch(value) : this.doFilter(value);
-          this.setupDropdown().show();
-        } else {
-          this.setupDropdown().hide();
+  ngAfterViewInit(): void {
+    const source = this.options().endpoint;
+    if (!source) return;
+    this.dropdown = new Dropdown(this.dropdownEl.nativeElement, this.inputEl.nativeElement, {
+      placement: 'bottom-start', triggerType: 'none',
+    });
+    this.control().valueChanges.pipe(
+      switchMap(raw => {
+        const value = String(raw ?? '').trim();
+        this.names.set([]);
+        this.error.set(false);
+        this.loading.set(!!value);
+        if (!value) {
+          this.dropdown?.hide();
+          return EMPTY;
         }
-      });
+        if (!this.dropdown?.isVisible()) this.dropdown?.show();
+        return timer(300).pipe(
+          switchMap(() => this.dex.suggest(source, value)),
+          map(names => ({ names, error: false })),
+          catchError(() => of({ names: [], error: true }))
+        );
+      }),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(result => {
+      this.names.set(result.names);
+      this.error.set(result.error);
+      this.loading.set(false);
+    });
   }
 
-  doSearch(value: string): void {
-    const param = `${this.options().endpointParam}:"${value}*"`;
-    this.cardService.search(this.options().endpoint!, param);
-  }
-
-  doFilter(value: string): void {
-    if (!this.cardService.filter().length) {
-      this.cardService.search(this.options().endpoint!);
-    }
-
-    const filteredValues = this.cardService
-      .filter()
-      .filter((filterValue) =>
-        (filterValue as string).toLowerCase().includes(value.toLowerCase())
-      ) as string[];
-
-    this.cardService.filter.set(filteredValues);
-  }
-
-  onSelection(event: Event): void {
-    const element = event.target as HTMLAnchorElement;
-    this.formControl().patchValue(element.innerText, { emitEvent: false });
-    this.setupDropdown().hide();
-  }
-
-  setupDropdown(): DropdownInterface {
-    const targetEl = this.dropdown.nativeElement;
-    const triggerEl = this.input.nativeElement;
-
-    const options: DropdownOptions = {
-      placement: 'bottom-start',
-      onHide: () => {
-        this.cardService.filter.set([]);
-      },
-    };
-
-    const dropdown: DropdownInterface = new Dropdown(
-      targetEl,
-      triggerEl,
-      options
-    );
-
-    return dropdown;
+  select(name: string): void {
+    this.control().setValue(name, { emitEvent: false });
+    this.dropdown?.hide();
   }
 
   buildParam(): string | undefined {
-    const searchValue = this.formControl().value;
-    if (!searchValue) return;
-    return `${this.options().searchParam}:"${searchValue}*"`;
+    const value = String(this.control().value ?? '').trim();
+    if (value) return this.options().searchParam + ':' + JSON.stringify(value + '*');
+    return undefined;
   }
 
-  isString(item: Card | Set | string): item is string {
-    return typeof item === 'string';
+  ngOnDestroy(): void {
+    if (this.dropdown?.isVisible()) this.dropdown.hide();
+    this.dropdown?.destroyAndRemoveInstance();
   }
 }

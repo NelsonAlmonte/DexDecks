@@ -51,21 +51,21 @@ export function generateCardDetails(card: Card | null): CardDetailItem[] {
       value: card.rarity ?? undefined,
       color: getColor(card),
       icon: 'bootstrapStars',
-      param: `rarity:"${card.rarity}"`,
+      param: 'rarity:' + JSON.stringify(card.rarity),
     },
     {
       type: 'Set',
       value: card.set.name ?? undefined,
       color: getColor(card),
       icon: 'bootstrapBoxSeam',
-      param: `set.name:"${card.set.name}"`,
+      param: 'set.name:' + JSON.stringify(card.set.name),
     },
     {
       type: 'Series',
       value: card.set.series ?? undefined,
       color: getColor(card),
       icon: 'bootstrapTags',
-      param: `set.series:"${card.set.series}"`,
+      param: 'set.series:' + JSON.stringify(card.set.series),
     },
     {
       type: 'Card number',
@@ -91,7 +91,7 @@ export function generateCardDetails(card: Card | null): CardDetailItem[] {
       value: card.artist ?? undefined,
       color: getColor(card),
       icon: 'bootstrapPalette',
-      param: `artist:"${card.artist}"`,
+      param: 'artist:' + JSON.stringify(card.artist),
     },
   ];
   getLegalities(card).forEach((cardDetailItem: CardDetailItem) => {

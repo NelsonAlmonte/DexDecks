@@ -10,48 +10,27 @@
     class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg appearance-none placeholder:text-gray-500 focus:outline-hidden focus:ring-1 focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5"
     placeholder="{{ options().labelName }}"
     autocomplete="off"
-    [value]="value"
-    (input)="onInput($event)"
-    (blur)="onTouched()"
+    [formControl]="control()"
     #input
   />
   <div
-    id="dropdown"
+    id="suggestions-{{ options().searchParam }}"
     class="absolute z-10 hidden bg-white divide-y divide-gray-100 rounded-lg shadow-sm w-44 mt-2"
     #dropdown
   >
-    @if (!cardService.isLoading()) { @if (cardService.filter().length) {
-    <ul
-      class="max-h-40 py-2 overflow-y-auto text-sm text-gray-700"
-      aria-labelledby="dropdownDefaultButton"
-    >
-      @for (item of cardService.filter(); track $index) {
+    @if (loading()) {
+    <app-search-filter-skeleton></app-search-filter-skeleton>
+    } @else if (names().length) {
+    <ul class="max-h-40 py-2 overflow-y-auto text-sm text-gray-700" [attr.aria-label]="options().labelName">
+      @for (name of names(); track name) {
       <li>
-        <a
-          type="button"
-          class="block px-4 py-2 cursor-pointer hover:bg-gray-100"
-          (click)="onSelection($event)"
-        >
-          @if (isString(item)) {
-          {{ item }}
-          }@else {
-          {{ item.name }}
-          }
-        </a>
+        <button type="button" class="block w-full text-left px-4 py-2 cursor-pointer hover:bg-gray-100"
+          (click)="select(name)">{{ name }}</button>
       </li>
       }
     </ul>
     } @else {
-    <ul
-      class="py-2 text-sm text-gray-700"
-      aria-labelledby="dropdownDefaultButton"
-    >
-      <li>
-        <a type="button" class="disabled block px-4 py-2">No results found</a>
-      </li>
-    </ul>
-    } } @else {
-    <app-search-filter-skeleton></app-search-filter-skeleton>
+    <p class="px-4 py-2 text-sm text-gray-700">{{ error() ? 'Suggestions unavailable' : 'No results found' }}</p>
     }
   </div>
 </div>

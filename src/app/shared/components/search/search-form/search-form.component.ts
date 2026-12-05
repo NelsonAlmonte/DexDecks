@@ -1,13 +1,13 @@
 import {
   Component,
   inject,
+  output,
   QueryList,
   ViewChild,
   ViewChildren,
   ChangeDetectionStrategy
 } from '@angular/core';
 import {
-  FormBuilder,
   FormControl,
   FormGroup,
   ReactiveFormsModule,
@@ -17,7 +17,6 @@ import { TypeFilterComponent } from '@shared/components/search/type-filter/type-
 import { SearchFilterComponent } from '@shared/components/search/search-filter/search-filter.component';
 import { MoreFiltersComponent } from '@shared/components/search/more-filters/more-filters.component';
 import {
-  Filter,
   EnergyType,
   CardType,
   SearchFilter,
@@ -31,8 +30,6 @@ import {
   bootstrapPersonWalking,
 } from '@ng-icons/bootstrap-icons';
 import { generateFilters } from '@shared/factories/search.factory';
-import { PaginationService } from '@shared/services/pagination.service';
-import { CardService } from '@card/services/card.service';
 
 @Component({
   selector: 'app-search-form',
@@ -55,10 +52,8 @@ import { CardService } from '@card/services/card.service';
   ],
 })
 export class SearchFormComponent {
-  cardService = inject(CardService);
-  paginationService = inject(PaginationService);
+  readonly closeRequested = output<void>();
   router = inject(Router);
-  fb = inject(FormBuilder);
   searchForm = new FormGroup({
     name: new FormControl(''),
     moreFilters: new FormGroup({
@@ -85,35 +80,12 @@ export class SearchFormComponent {
     return this.searchForm.get(group) as FormGroup;
   }
 
-  buildFilter(options: Filter): Filter {
-    const {
-      labelName,
-      control,
-      endpointParam,
-      endpoint,
-      searchParam,
-      isSearchable,
-    } = options;
-    return {
-      labelName,
-      control,
-      endpointParam,
-      endpoint,
-      searchParam,
-      isSearchable,
-    };
-  }
-
   doSearch(): void {
-    const nameFilter = this.searchForm.get('name')!.value
-      ? `name:${this.searchForm.get('name')!.value}* `
-      : '';
-    const typeFilters = this.typeFilters
-      .map((filter) => filter.buildParam())
-      .join(' ')
-      .trim();
-
-    const query = `${nameFilter}${this.searchFilters.buildParam()} ${typeFilters}`;
+    const name = this.searchForm.controls.name.value?.trim();
+    const nameFilter = name ? 'name:' + JSON.stringify(name + '*') : '';
+    const query = [nameFilter, this.searchFilters.buildParam(), ...this.typeFilters.map(f => f.buildParam())]
+      .filter(Boolean).join(' ');
+    this.closeRequested.emit();
     if (!query) return;
     this.router.navigate(['/search'], { queryParams: { q: query } });
   }

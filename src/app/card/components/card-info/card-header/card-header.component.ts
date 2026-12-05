@@ -19,7 +19,7 @@ export class CardHeaderComponent {
   });
 
   goToSearch(param: string, value: string): void {
-    const query = `${param}"${value}"`;
+    const query = param + JSON.stringify(value);
     this.router.navigate(['/search'], { queryParams: { q: query } });
   }
 }

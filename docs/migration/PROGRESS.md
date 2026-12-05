@@ -1,5 +1,19 @@
 # Registro de migración
 
+## 5 de diciembre de 2026 · Búsqueda avanzada y sugerencias
+
+La ruta `/search?q=…` conserva la sintaxis que producen el formulario y los enlaces de la ficha. Los siete filtros del formulario se traducen a consultas del SDK de TCGdex en inglés. El autocompletado de nombres, sets, subtipos y rarezas mantiene resultados y errores independientes por campo. El artista sigue admitiendo texto. Al volver de una ficha se recupera la búsqueda activa con las páginas cargadas.
+
+| Funcionalidad | Comprobación y equivalencia |
+| --- | --- |
+| Nombre, set, artista y rareza | Prefijos en `name`, `set.name`, `illustrator` y `rarity`. Las selecciones múltiples de categoría y energía se agrupan por campo y se combinan con los demás filtros. |
+| Subtipo | Se consultan los vocabularios de etapa, sufijo, tipo de entrenador y tipo de energía. Si un prefijo coincide en más de un campo, se unen páginas de resúmenes y se deduplican por ID. Se admiten los valores publicados por TCGdex. |
+| Enlaces desde la ficha | La serie se resuelve a IDs de sets. Debilidades y resistencias usan rutas por posición en el array. Los enlaces de legalidad estándar y expandida usan el valor booleano del proveedor. |
+| Validación | En Chrome, una consulta con los siete filtros devolvió los dos Pikachu esperados (`base1-58` y `base4-87` en la consulta de control). Se abrió una ficha y se volvió al resultado. Pasaron la carga de 24 resultados por scroll, el estado vacío y las búsquedas por serie, legalidad, debilidad, resistencia y prefijo de subtipo. El recorrido usó la API real a través de TCGdex. |
+| Compilación y pruebas | Build de producción de 676,65 kB con los dos avisos previos, comprobaciones de tipos y 5 de 5 pruebas en Karma/Chrome. Se cubrieron respuestas tardías, reintentos, resultados solapados y restauración de la última búsqueda. |
+
+**Compatibilidad.** Las fichas y las búsquedas solo consultan TCGdex. Los IDs sin ficha muestran un aviso. Un enlace con filtros no admitidos, como Unlimited, invita a elegir otros filtros. Estándar y expandido siguen disponibles. [Filtros y paginación](https://tcgdex.dev/rest/filtering-sorting-pagination) · [SDK de TypeScript](https://tcgdex.dev/sdks/typescript)
+
 ## 4 de diciembre de 2026 · Fase 3, catálogo y ficha
 
 El catálogo en inglés solicita resúmenes por páginas de 12. La ficha usa el ID, carga el set para obtener serie y fecha, y consulta hasta seis relacionados por set y seis por nombre. El SDK comparte su caché entre esas lecturas. El catálogo conserva las páginas al volver y solo avanza de página tras una respuesta correcta.
@@ -9,12 +23,11 @@ El catálogo en inglés solicita resúmenes por páginas de 12. La ficha usa el 
 | Cuadrícula y zoom | El listado proporciona nombre, ID e imagen base opcional. Las vistas usan WebP en calidad baja y alta. Un botón gris claro con icono oscuro funciona para todos los tipos. Una carta sin miniatura conserva el nombre y la navegación a la ficha. |
 | Detalle | Un adaptador traduce categoría, etapa, tipos, PS, ataques, habilidades, efectos, debilidades, resistencias, retirada y legalidad disponible. TCGdex informa de la evolución previa y de los formatos estándar y expandido. Queda por evaluar la equivalencia de evoluciones posteriores, reglas especiales y formato Unlimited. |
 | Precios | Se leen las variantes disponibles de TCGPlayer en USD y los precios normales y foil de Cardmarket en EUR. Los valores ausentes se muestran con una raya y el enlace de producto aparece cuando hay un ID. La respuesta de la API contiene `pricing` aunque el SDK 2.9.0 aún omite su declaración. |
-| Búsqueda y enlaces previos | La búsqueda avanzada, los enlaces con consultas `q` y sus sugerencias siguen usando Pokémon TCG API. Si TCGdex no devuelve una ficha para un ID, se intenta la consulta anterior para conservar enlaces existentes. La disponibilidad depende de ese proveedor. |
 | Validación | Chrome recorrió el build de producción con respuestas reales. Dos solicitudes de listado devolvieron 24 cartas. Se verificaron el zoom sin petición de detalle, Aerodactyl con relacionados y ambos mercados, la restauración del catálogo y la navegación a Unown con ID `exu-%3F`. Un test de Karma comprueba solicitudes concurrentes, reintento de la misma página y final del listado. |
 
 ## 4 de diciembre de 2026 · Fase 3, instalación y primera consulta
 
-Se instaló `@tcgdex/sdk@2.9.0` como dependencia de la aplicación. Una consulta real desde Node con `new TCGdex('en').card.list()`, sin filtros ni paginación explícita, devolvió **23.919 cartas** en 1,26 s. Todos los registros tenían nombre e ID y los 23.919 ID eran únicos. En 1.788 resúmenes faltaba la imagen. Entre los resultados estaba Aerodactyl (`base3-1`). El servicio Angular continúa usando el proveedor anterior. [Listado de cartas](https://tcgdex.dev/rest/cards) · [Campos de CardBrief](https://tcgdex.dev/reference/card-brief)
+Se instaló `@tcgdex/sdk@2.9.0` como dependencia de la aplicación. Una consulta real desde Node con `new TCGdex('en').card.list()`, sin filtros ni paginación explícita, devolvió **23.919 cartas** en 1,26 s. Todos los registros tenían nombre e ID y los 23.919 ID eran únicos. En 1.788 resúmenes faltaba la imagen. Entre los resultados estaba Aerodactyl (`base3-1`). [Listado de cartas](https://tcgdex.dev/rest/cards) · [Campos de CardBrief](https://tcgdex.dev/reference/card-brief)
 
 ## 4 de diciembre de 2026 · Verificación de la fase 2
 
@@ -61,7 +74,7 @@ Rama `main`, revisión `e58fbb4`, árbol limpio al iniciar. Se revisaron README,
 
 ### Producto y arquitectura
 
-DexDecks es una SPA en inglés para descubrir y consultar cartas de Pokémon TCG. La navegación comienza en el catálogo y continúa hacia búsquedas y fichas enlazables. El navegador se comunica directamente con Pokémon TCG API v2 mediante `HttpClient`, sin SDK del proveedor ni cabeceras de autenticación en el servicio. No hay servidor propio, cuentas, base de datos ni gestión de mazos implementada.
+DexDecks es una SPA en inglés para descubrir y consultar cartas de Pokémon TCG. La navegación comienza en el catálogo y continúa hacia búsquedas y fichas enlazables. No hay servidor propio, cuentas, base de datos ni gestión de mazos implementada.
 
 | Área | Responsabilidad y contratos actuales |
 | --- | --- |
@@ -73,7 +86,7 @@ DexDecks es una SPA en inglés para descubrir y consultar cartas de Pokémon TCG
 | RxJS y proveedor | El servicio se suscribe internamente a HTTP y escribe en señales. `catchError` convierte el fallo en `null` y actualiza estado. El autocompletado usa `debounceTime(300)` y `distinctUntilChanged`. La página de búsqueda compara parámetros con `startWith` y `pairwise`. |
 | Convenciones | 27 componentes, bootstrap standalone, imports por componente, `inject`, plantillas y archivos de estilo por componente, selectores `app-*`, alias `@card/*` y `@shared/*`, control de flujo `@if` y `@for`. TypeScript estricto, plantillas estrictas, resolución `bundler`, objetivo ES2022 y `skipLibCheck` ya activo. |
 
-**Catálogo y búsqueda.** El catálogo acumula páginas de 12 con scroll infinito. El formulario combina prefijos de nombre, supertipo y energía con condiciones OR, además de set, subtipo, rareza y artista. Nombre y set tienen sugerencias remotas. Subtipo y rareza consultan catálogos para filtrarlos en el cliente. Artista admite texto. El mismo lenguaje de consulta aparece en las URLs compartibles y los enlaces desde la ficha. La API actual devuelve listas y fichas bajo `data`. El tipo `Response<T>` omite metadatos de paginación.
+**Catálogo y búsqueda.** El catálogo acumula páginas de 12 con scroll infinito. El formulario combina prefijos de nombre, supertipo y energía con condiciones OR, además de set, subtipo, rareza y artista. Nombre y set tienen sugerencias remotas. Subtipo y rareza consultan catálogos para filtrarlos en el cliente. Artista admite texto. El mismo lenguaje de consulta aparece en las URLs compartibles y los enlaces desde la ficha.
 
 **Ficha.** Incluye zoom, evolución, set y serie, fecha, artista, rareza, puntos de salud, tipo, debilidad, resistencia, retirada, número y legalidad según los datos recibidos. Muestra acordeones de ataques, habilidades y reglas. Lanza dos consultas de hasta seis cartas, por set y por nombre. Los datos opcionales de TCGPlayer y Cardmarket se presentan por variante con precios en dólares o euros y enlaces al mercado. La interfaz `Card` del proveedor llega directamente a páginas, componentes, factorías y utilidades. Set y serie se consultan como contexto de las cartas y filtros.
 
@@ -108,7 +121,7 @@ Versiones contrastadas entre `package-lock.json`, paquetes instalados y CLI loca
 | Tests y lint | `tsc -p tsconfig.spec.json --noEmit` y `npm test -- --watch=false --browsers=ChromeHeadless` fallaron con TS18003. No hay specs ni declaraciones en los patrones del target. El runner no llegó a ejecutar pruebas. No existe target ni script de lint o e2e. |
 | Chrome sobre el build local | Respuestas v2 controladas. Catálogo en 4 columnas a 1366 px y 2 a 390 px, apertura del modal, apertura del zoom, ficha por URL, dos grupos de relacionados, pestaña Market con TCGPlayer, búsqueda vacía y error de catálogo ante HTTP 403. Cero excepciones JS no capturadas observadas en esos recorridos. |
 | Alcance de navegador | Una carta de prueba con imagen local permitió aislar el cliente. Quedan por reproducir una página adicional con scroll real, autocompletado, combinaciones de filtros, historial, Cardmarket, teclado y comparación de capturas por tipo. Los tamaños de cuadrícula son medidas del DOM. |
-| Proveedor real | Un GET público a `/v2/cards?page=1&pageSize=1` recibió HTTP 403 desde el entorno de comprobación. Quedaron sin verificar catálogo vivo, imágenes remotas y valores de mercado reales. La respuesta por sí sola no identifica la causa ni el estado global del servicio. |
+| Proveedor real | La prueba del catálogo recibió HTTP 403 desde el entorno de comprobación. Quedaron sin verificar catálogo vivo, imágenes remotas y valores de mercado reales. La respuesta por sí sola no identifica la causa ni el estado global del servicio. |
 | Demo pública | Netlify respondió HTTP 200 con HTML que contiene `app-root` en `/`, `/card/base1-4` y `/search?q=name%3Apikachu`. No se inspeccionaron el panel privado, el commit publicado ni las variables remotas. |
 
 ### Fortalezas y riesgos preexistentes
